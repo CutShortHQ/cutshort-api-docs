@@ -1,13 +1,15 @@
 ---
-title: MCP Server
-description: Connect Claude, Cursor, or any MCP client to Cutshort
+title: "MCP Server"
+description: "Connect Claude, Cursor, or any MCP client to Cutshort"
 ---
+
+<Frame>
+  ![Cutshort Agent Mcp](/Cutshort-agent-mcp.png "Cutshort Agent Mcp")
+</Frame>
 
 The Cutshort [MCP](https://modelcontextprotocol.io) server gives AI agents programmatic access to talent search, candidate detail, job posting, and outreach — using the same API key and quotas as the [REST API](/introduction).
 
 **Endpoint:** `https://mcp.cutshort.io/mcp`
-
-The server is a thin proxy: it holds no keys and forwards your `Authorization` header to `https://cutshort.io/api/v1` on every call.
 
 <Note>
   You need a Cutshort API key (`cs_live_…`) first. Approved employers can generate one at [Settings → Integrations → API Key](https://cutshort.io/profile/hiring-settings/integrations) — start with **Eval access**. See [Getting API access](/introduction#getting-api-access).
@@ -43,7 +45,7 @@ Restart Claude Desktop. In **Settings → Developer**, you should see **cutshort
   />
 </Frame>
 
-You should also see **cutshort** in the chat tool list. Requires Node.js 18+.
+You should also see **cutshort** in the chat tool list. Requires Node.js 18\+.
 
 ## Connect from Cursor
 
@@ -69,7 +71,7 @@ npx mcp-remote https://mcp.cutshort.io/mcp \
 
 ## Eval vs production keys
 
-| | Eval key | Production key |
+|  | Eval key | Production key |
 | --- | --- | --- |
 | Search & candidate detail | Yes (small quotas) | Yes |
 | Post jobs, invite / send message, delete jobs | No | Yes |
@@ -85,9 +87,9 @@ Tool registration is scope-aware: the server reads `GET /capabilities` at connec
 | `kickstart_sourcing` | ✓ | ✓ | Recommended first step for a new search |
 | `search_candidates` | ✓ | ✓ | Full filter control — see [Search guide](/guides/search-candidates) |
 | `get_searched_candidate` | ✓ | ✓ | Auto-unlocks (1 credit) — confirm before bulk fetch |
-| `list_jobs` | ✓ | ✓ | |
+| `list_jobs` | ✓ | ✓ |  |
 | `list_applications` | ✓ | ✓ | Default Applications stage; optional `stageId`; `autoUnlock` defaults to true (only sent stage is API-metered) |
-| `get_job_stages` | ✓ | ✓ | Pipeline stages + counts — source of `stageId` |
+| `get_job_stages` | ✓ | ✓ | Pipeline stages \+ counts — source of `stageId` |
 | `post_job` | — | ✓ | Reviewed then live (~30 min on business days) |
 | `invite_to_apply` | — | ✓ | **First contact** invite — confirm first |
 | `send_message` | — | ✓ | **Follow-up** in an existing thread (`threadId` from `list_applications`) — confirm first |
