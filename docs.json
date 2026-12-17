@@ -3,6 +3,12 @@
   "name": "Cutshort API",
   "description": "Search India's tech talent database programmatically.",
   "theme": "mint",
+  "logo": {
+    "light": "/logo/light.png",
+    "dark": "/logo/dark.svg",
+    "href": "https://cutshort.io"
+  },
+  "favicon": "/favicon.png",
   "colors": {
     "primary": "#2D6A4F",
     "light": "#40916C",
@@ -41,9 +47,12 @@
               "guides/get-candidate-details",
               "guides/profile-signals",
               "guides/post-a-job",
+              "guides/list-jobs",
               "guides/invite-to-apply",
+              "guides/send-message",
               "guides/list-stages",
               "guides/list-applications",
+              "guides/move-application-stage",
               "guides/rate-limits"
             ]
           }
