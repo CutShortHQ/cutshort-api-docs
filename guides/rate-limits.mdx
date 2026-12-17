@@ -35,26 +35,26 @@ The response includes a **`Retry-After`** header (seconds). Back off and retry �
 
 ## Cycle quotas
 
-Workspace-level running totals, reset each usage cycle. Defaults (production workspaces get custom grants):
+Workspace-level running totals, reset each usage cycle. API defaults below apply unless the workspace has a grant. **`GET /usage` reports the effective spendable cap** for unlocks and messages — `min(API grant, product plan pool)` — so a free workspace shows 3 unlocks and 0 messages, not 10 / 20. Searches have no plan count.
 
-| Meter | Default limit / cycle | Consumed by | Exhausted → `error_code` |
+| Meter | API default / cycle | Consumed by | Exhausted → `error_code` |
 | --- | --- | --- | --- |
-| `apiUnlocks` | 10 | `GET /candidates/{id}` on a **locked** candidate (auto-unlock) | `api_unlock_limit_reached` |
+| `apiUnlocks` | 10 | `GET /candidates/{id}` on a **locked** candidate (auto-unlock) | `api_unlock_limit_reached` or `plan_unlock_limit_reached` |
 | `searches` | 100 | `GET /search/candidates` (each page request) | `api_search_limit_reached` |
-| `messages` | 20 | `POST /invite-to-apply` only (not `POST /messages` follow-ups) | `api_message_limit_reached` |
+| `messages` | 20 | `POST /invite-to-apply` | `api_message_limit_reached` |
 
 Quota errors are also HTTP **429**, but retrying does not help — the meter resets at `cycleEndsOn`, or contact Cutshort for a higher grant.
 
 ## Checking usage
 
-`GET /usage` returns every meter as a `used`/`limit` pair:
+`GET /usage` returns every meter as a `used`/`limit` pair. `limit - used` is what you can still spend.
 
 ```json
 {
   "workspaceId": "…",
-  "apiUnlocks": { "used": 3, "limit": 10 },
+  "apiUnlocks": { "used": 2, "limit": 3 },
   "searches": { "used": 42, "limit": 100 },
-  "messages": { "used": 5, "limit": 20 },
+  "messages": { "used": 0, "limit": 0 },
   "cycleEndsOn": "2026-08-15T00:00:00.000Z",
   "planExpiresOn": null
 }
@@ -62,6 +62,8 @@ Quota errors are also HTTP **429**, but retrying does not help — the meter res
 
 | Field | Meaning |
 | --- | --- |
+| `apiUnlocks` / `messages` `limit` | Effective cap: min of the API grant and the product plan |
+| `searches` `limit` | API search grant only (no plan search count) |
 | `cycleEndsOn` | When usage meters reset |
 | `planExpiresOn` | When the workspace subscription ends (`null` for free plans) |
 

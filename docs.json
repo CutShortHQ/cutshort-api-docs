@@ -3,19 +3,10 @@
   "name": "Cutshort API",
   "description": "Search India's tech talent database programmatically.",
   "theme": "mint",
-  "logo": {
-    "light": "/logo/light.png",
-    "dark": "/logo/dark.svg",
-    "href": "https://cutshort.io"
-  },
-  "favicon": "/favicon.png",
-  "fonts": {
-    "family": "Inter"
-  },
   "colors": {
-    "primary": "#5851D3",
-    "light": "#7B75E0",
-    "dark": "#4540A8"
+    "primary": "#2D6A4F",
+    "light": "#40916C",
+    "dark": "#1B4332"
   },
   "background": {
     "decoration": "grid",
@@ -30,11 +21,7 @@
       "display": "interactive"
     },
     "examples": {
-      "languages": [
-        "curl",
-        "python",
-        "javascript"
-      ],
+      "languages": ["curl", "python", "javascript"],
       "defaults": "required"
     }
   },
@@ -45,35 +32,21 @@
         "groups": [
           {
             "group": "Getting started",
-            "pages": [
-              "introduction",
-              "authentication",
-              "quickstart"
-            ]
+            "pages": ["introduction", "authentication", "quickstart"]
           },
           {
             "group": "Guides",
             "pages": [
-              "guides/mcp-server",
               "guides/search-candidates",
               "guides/get-candidate-details",
               "guides/profile-signals",
               "guides/post-a-job",
-              "guides/list-jobs",
               "guides/invite-to-apply",
-              "guides/send-message",
               "guides/list-stages",
               "guides/list-applications",
-              "guides/move-application-stage",
               "guides/rate-limits"
             ]
           }
-        ]
-      },
-      {
-        "tab": "MCP Server",
-        "pages": [
-          "guides/mcp-server"
         ]
       },
       {
@@ -89,18 +62,14 @@
         "href": "https://cutshort.io"
       },
       {
-        "label": "Get your API Key",
-        "href": "https://developers.cutshort.io/introduction#getting-api-access"
+        "label": "Request API access",
+        "href": "https://cutshort.io/profile/hiring-settings/integrations"
       }
     ]
   },
   "footer": {
     "socials": {
-      "website": "https://cutshort.io",
-      "linkedin": "https://www.linkedin.com/company/cutshort",
-      "x": "https://x.com/CutShortHQ",
-      "instagram": "https://www.instagram.com/cutshorthq/",
-      "facebook": "https://www.facebook.com/cutshorthq/"
+      "website": "https://cutshort.io"
     }
   }
 }

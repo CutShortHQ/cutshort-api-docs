@@ -1,27 +1,17 @@
 ---
 title: Invite to apply
-description: Outreach shortlisted candidates with an invite to apply to your job
+description: Invite shortlisted candidates to apply to your job
 ---
 
 <Note>
   Requires a **production key** with the `messages:write` scope. To upgrade from eval access, email [hello@cutshort.io](mailto:hello@cutshort.io). For API support, email [engineering@cutshort.io](mailto:engineering@cutshort.io) from your Cutshort account email.
 </Note>
 
-`POST /invite-to-apply` sends a candidate an **invite to apply** to one of your jobs, with your custom message. This is **first-contact** outreach in the core loop: after searching and shortlisting, invite the best candidates to your posted job.
+`POST /invite-to-apply` sends a candidate an **invite to apply** to one of your jobs, with your custom message. This is the outreach step of the core loop: after searching and shortlisting, close the loop by inviting the best candidates to your posted job.
 
-The candidate is notified by Cutshort. If they reply or apply, the conversation and application appear in your Cutshort inbox and job pipeline.
+The candidate is notified by Cutshort. If they reply or apply, the conversation and application appear in your Cutshort inbox and job pipeline — replies do not come back through the API.
 
 No unlock is needed — you can invite any candidate found in search using their `talentCardId`.
-
-## When to use this vs send message
-
-| | `POST /invite-to-apply` (this guide) | [`POST /messages`](/guides/send-message) |
-| --- | --- | --- |
-| **Use for** | First contact from search / talent database | Follow-up in an existing thread |
-| **Needs** | `talentCardId` + `jobId` + `message` | `threadId` + `message` |
-| **If already in pipeline** | **409** — do not retry; use send message | Correct tool for replies |
-
-After inviting, [list applications](/guides/list-applications) for `threadId`s, then [send a message](/guides/send-message) for follow-ups.
 
 ## Request
 
@@ -57,6 +47,8 @@ POST /api/v1/invite-to-apply
 
 Each (job, candidate) pair can receive **one** invite. If they were already invited **or** already exist in that job’s pipeline, a second attempt returns **409** `already_exists_in_job_pipeline`. To reach the same candidate about a different role, use that role's `jobId`.
 
+After inviting, [list applications](/guides/list-applications) anytime to see who is in the job’s Applications stage.
+
 ## Limits
 
 - **Rate limit:** 10 `inviteToApply` + 120 global requests per 60s per API key
@@ -65,7 +57,7 @@ Each (job, candidate) pair can receive **one** invite. If they were already invi
 ## Typical flow
 
 1. [Search candidates](/guides/search-candidates) and shortlist using `profileSignals` and the resume excerpt
-2. [Post a job](/guides/post-a-job) (or reuse an existing `jobId`). New jobs are reviewed first and typically go live in ~30 minutes on business days — you can still invite candidates with the returned `jobId` immediately.
+2. [Post a job](/guides/post-a-job) (or reuse an existing `jobId`). New jobs are reviewed first and typically go live in ~30 minutes on business days — you can still send invites with the returned `jobId` immediately.
 3. Optionally [get candidate details](/guides/get-candidate-details) for a closer look before reaching out
 4. Invite each shortlisted candidate with a personalized note
 
@@ -88,5 +80,5 @@ curl -s -X POST "https://cutshort.io/api/v1/invite-to-apply" \
 | `talent_card_not_found` | 404 | Unknown `talentCardId` |
 | `job_not_in_workspace` | 404 | Job does not belong to your workspace |
 | `already_exists_in_job_pipeline` | 409 | Already invited or already in this job’s pipeline |
-| `api_message_limit_reached` | 429 | Message quota exhausted for the cycle |
+| `api_message_limit_reached` | 429 | Invite quota exhausted for the cycle |
 | `message_candidate_failed` | 502 | Upstream send failed — safe to retry once |

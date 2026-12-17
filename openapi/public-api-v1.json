@@ -86,7 +86,7 @@
           },
           "limit": {
             "type": "integer",
-            "description": "Cycle limit (workspace default or grant)"
+            "description": "Effective cycle limit. For unlocks and messages: min of API grant and product plan. For searches: API grant only."
           }
         }
       },
@@ -196,6 +196,11 @@
           "currentSalary": {
             "type": "number",
             "description": "Current annual salary (INR, normalized)"
+          },
+          "expectedSalary": {
+            "type": "number",
+            "nullable": true,
+            "description": "Minimum expected annual salary (INR). Absent when the candidate has not set it."
           },
           "workHistory": {
             "type": "array",
@@ -382,6 +387,11 @@
           },
           "currentSalary": {
             "type": "number"
+          },
+          "expectedSalary": {
+            "type": "number",
+            "nullable": true,
+            "description": "Minimum expected annual salary (INR). Absent when the candidate has not set it."
           },
           "workHistory": {
             "type": "array",
@@ -618,7 +628,21 @@
             "schema": {
               "type": "string"
             },
-            "description": "Candidate activity recency: active-3-months or active-6-months"
+            "description": "Candidate activity recency. Supported public values: active-3-months, active-6-months. Units are plural. Other forms (for example active-1-months, joined-*, custom windows) are not part of the public API."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "relevance",
+                "last_seen",
+                "last_updated"
+              ],
+              "default": "relevance"
+            },
+            "description": "relevance (default) keeps ranking by fit. last_seen and last_updated are newest-first and override score order, including when q is set. last_seen matches response lastSeen (creator last activity). last_updated is profile last update."
           },
           {
             "$ref": "#/components/parameters/page"
@@ -1436,7 +1460,7 @@
         ],
         "operationId": "getUsage",
         "summary": "API usage meters",
-        "description": "Returns the workspace's cycle usage as used/limit meter pairs for unlocks, searches (structured + AI combined), and candidate messages. `cycleEndsOn` is when usage resets; `planExpiresOn` is when the subscription ends (non-free plans). Check before spending unlocks or messages. No special scope \u2014 any valid API key.",
+        "description": "Returns the workspace's cycle usage as used/limit meter pairs for unlocks, searches (structured + AI combined), and candidate messages. Unlock and message limits are the effective spendable cap (min of API grant and product plan). `cycleEndsOn` is when usage resets; `planExpiresOn` is when the subscription ends (non-free plans). Check before spending unlocks or messages. No special scope \u2014 any valid API key.",
         "responses": {
           "200": {
             "description": "Usage snapshot",

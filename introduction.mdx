@@ -15,12 +15,12 @@ Prefer an AI agent in Claude or Cursor? Connect the Cutshort MCP server with you
 | [`GET /candidates/{talentCardId}`](/api-reference/candidates/get-candidate-detail) | Full candidate detail — **auto-unlocks** locked candidates (spends one credit) |
 | [`GET /jobs`](/api-reference/jobs/list-jobs) | List your workspace's jobs |
 | [`POST /jobs`](/api-reference/jobs/create-job) | Post a job with auto-configured pipeline and outreach |
-| [`POST /message-candidate`](/api-reference/messaging/message-candidate) | Invite a candidate to apply to your job, with a custom message |
+| [`POST /invite-to-apply`](/api-reference/outreach/invite-to-apply) | Invite a candidate to apply to your job, with a custom message |
 | [`GET /jobs/{jobId}/stages`](/guides/list-stages) | Pipeline stages with application counts |
 | [`GET /jobs/{jobId}/applications`](/guides/list-applications) | Applications in a stage (default: Applications) |
 | [`GET /usage`](/api-reference/usage/get-usage) | Usage meters — `used`/`limit` for unlocks, searches, messages |
 
-**The core loop:** search candidates → get details for your shortlist (auto-unlock) → post a job → message candidates to apply → list applications later.
+**The core loop:** search candidates → get details for your shortlist (auto-unlock) → post a job → invite candidates to apply → list applications later.
 
 ## Base URL
 
@@ -46,8 +46,8 @@ If you are an **approved employer** on Cutshort:
 
 | Key type | Who can generate | What it can do |
 | --- | --- | --- |
-| **Eval access** | All approved employers | Search + get candidate details, within small quotas (10 unlocks, 100 searches per cycle) |
-| **Production access** | Workspaces with production API enabled | Everything, with higher workspace-specific quotas — adds job posting and candidate messaging |
+| **Eval access** | All approved employers | Search + get candidate details, within small quotas. `GET /usage` is the effective cap (free workspaces: 3 unlocks, 100 searches, 0 messages) |
+| **Production access** | Workspaces with production API enabled | Everything, with higher workspace-specific quotas — adds job posting and invite-to-apply |
 
 <Note>
   The **API Key** section appears only for approved employers. If you don't see it, complete employer verification on Cutshort first.
@@ -75,7 +75,7 @@ For API questions, integration help, or quota issues, email **[engineering@cutsh
   <Card title="Candidate details" icon="user" href="/guides/get-candidate-details">
     Contact info, resume file, and auto-unlock credits
   </Card>
-  <Card title="Message a candidate" icon="paper-plane" href="/guides/message-candidate">
+  <Card title="Invite to apply" icon="paper-plane" href="/guides/invite-to-apply">
     Invite shortlisted candidates to apply to your job
   </Card>
 </CardGroup>

@@ -12,12 +12,14 @@ Each hit includes:
 | Field | Description |
 | --- | --- |
 | `talentCardId` | Stable ID for follow-up API calls — see [Get candidate details](/guides/get-candidate-details) |
+| `headline` | Role / skills summary |
 | `experience` | Total years |
 | `locations` | Desired work locations |
 | `currentLocation`, `currentCompany` | Current placement |
-| `joiningAvailability` | `{ status, noticePeriodEndsOn }` — status is `immediate` / `on_notice_period` / `not_resigned` |
+| `joiningAvailability` | `{ status, noticePeriodEndsOn, canJoinHowSoonDays }` — status is `immediate` / `on_notice_period` / `not_resigned` |
 | `lastSeen` | Last activity on Cutshort (ISO timestamp) |
-| `currentSalary` | Annual INR |
+| `currentSalary` | Current annual CTC, INR |
+| `expectedSalary` | Minimum expected annual CTC, INR. Absent when the candidate has not set it |
 | `workHistory` | Compact strings, most recent first (max 8) |
 | `education` | Compact degree/college strings (max 4) |
 | `profileSignals` | AI-evaluated pedigree, quality, industry — see [Profile signals](/guides/profile-signals) |
@@ -27,9 +29,7 @@ Use `profileSignals` and `redactedResumeText` together to judge fit without cont
 
 ## AI / NLP search
 
-At least one search filter is required (`q`, `inresume`, location/experience/salary, profile attributes, or `activity`). Bare pagination-only requests are rejected with `400 search_criteria_required`.
-
-Add `q` (up to 20,000 characters; inputs above 50,000 are rejected) for semantic ranking:
+Add `q` (max 500 characters) for semantic ranking:
 
 ```
 GET /search/candidates?q=ML engineer with startup pedigree&minexp=3&maxexp=8
@@ -102,7 +102,7 @@ If only one experience bound is sent, the API fills the other automatically.
 | `not_itExp` | `largeITServices`, `otherITServices` | Exclude IT-services background |
 | `entrExp` | `cofounder`, `earlyEmployee` | Entrepreneurship |
 | `domainTags` | `banking_and_finance`, `healthcare`, `ecommerce`, `computer_security`, `travel`, `edtech_education`, `gaming`, `consumer_internet`, `b2b_saas`, `software_product`, `gcc` | Industry / domain background (high-confidence matching) |
-| `activity` | `active-3-months`, `active-6-months` | Recency on Cutshort |
+| `activity` | `active-3-months`, `active-6-months` | Recency on Cutshort. These two values are the public contract. Units are plural (`months`, not `month`). Other forms (`active-1-months`, `joined-*`, custom windows) are not part of the public API |
 
 These filters correspond to fields in [`profileSignals`](/guides/profile-signals) on each hit. Dash-separated values *within* one param are OR'd (e.g. `eduPed=tier1plus-tier1` = either tier).
 
@@ -119,6 +119,16 @@ eduPed=tier1plus&entrExp=cofounder&profileAttributesMode=or
 ```
 
 `profileAttributesMode=or` affects only these four params. All other filters (location, experience, salary, `inresume`, availability, `activity`) always stay ANDed.
+
+## Sort
+
+| `sort` | Meaning |
+| --- | --- |
+| `relevance` (default) | Today's ranking (fit / AI score when `q` is set) |
+| `last_seen` | Newest activity first. Same timestamp as response `lastSeen` |
+| `last_updated` | Newest profile update first |
+
+`last_seen` and `last_updated` are newest-first only. They override score order, including when `q` is set. Omit `sort` for the same result as `sort=relevance`.
 
 ## Pagination
 
