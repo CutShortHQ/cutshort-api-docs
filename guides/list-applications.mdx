@@ -80,7 +80,7 @@ With `autoUnlock=false`, locked applications are omitted — you only get candid
 
 The `stages` array is shaped so multiple stages can be returned later; today it always contains the one requested stage.
 
-Each application includes `currentSalary` and `expectedSalary` (minimum expected annual CTC, INR). `expectedSalary` is absent when the candidate has not set it.
+Each application includes `currentSalary` and `expectedSalary` (minimum expected annual CTC, INR). `expectedSalary` is absent when the candidate has not set it. `phone` is the verified number when present, otherwise the first resume-parsed number, or null.
 
 `threadId` (when present) is the conversation for [Send a message](/guides/send-message) follow-ups. Do not use [Invite to apply](/guides/invite-to-apply) again for these candidates.
 

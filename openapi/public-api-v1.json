@@ -258,7 +258,18 @@
           },
           "phone": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "Verified number when present, otherwise the first resume-parsed number. Null when none is stored."
+          },
+          "currentSalary": {
+            "type": "number",
+            "nullable": true,
+            "description": "Current annual salary (INR). Null when unset. Same number as search currentSalary."
+          },
+          "expectedSalary": {
+            "type": "number",
+            "nullable": true,
+            "description": "Minimum expected annual salary (INR). Null when the candidate has not set it."
           },
           "originalResumeFileName": {
             "type": "string"
@@ -420,7 +431,8 @@
           },
           "phone": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "Verified number when present, otherwise the first resume-parsed number. Null when none is stored."
           },
           "originalResumeFileName": {
             "type": "string"
